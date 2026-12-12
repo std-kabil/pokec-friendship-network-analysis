@@ -1,0 +1,10 @@
+{
+  "graph_mode": "mutual",
+  "random_seed": 42,
+  "shortest_path_pairs": 10000,
+  "clustering_sample_nodes": 10000,
+  "community_sample_nodes": 50000,
+  "centrality_sample_nodes": 10000,
+  "betweenness_sample_k": 500,
+  "visualization_subgraph_nodes": 1000
+}
