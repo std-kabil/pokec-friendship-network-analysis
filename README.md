@@ -1,11 +1,32 @@
-# soc-Pokec Network Analysis
+# soc-Pokec Network Analysis: Testing Six Degrees of Separation
 
-A reproducible, sampled analysis of the public soc-Pokec friendship network. The
-dashboard compares the directed graph with its reciprocal (mutual) friendship
-graph, estimates network structure on sampled nodes and paths, and demonstrates
-topology-based link prediction on a small visualization subgraph.
+A reproducible, sampled test of the **six degrees of separation** theory
+(small-world hypothesis) on the public soc-Pokec friendship network. The
+project compares the full directed graph with its reciprocal (mutual)
+friendship graph, measures sampled shortest-path lengths (degrees of separation)
+alongside clustering and community structure, and includes a topology-based
+link-prediction demo on a small visualization subgraph.
 
 ![Aggregate soc-Pokec graph counts, mutual-graph component coverage, and sampled network metrics. The figure contains no user or edge identifiers.](docs/images/pokec-mutual-summary.png)
+
+## Testing six degrees of separation
+
+The six degrees of separation hypothesis states that any two people in a large
+social network are typically connected by a short chain of acquaintances (around
+six hops or fewer). To test this on soc-Pokec, both
+[`all_connections_analysis.ipynb`](all_connections_analysis.ipynb) (all
+connections / undirected projection) and
+[`mutual_friendships_analysis.ipynb`](mutual_friendships_analysis.ipynb)
+(reciprocal friendships only) — as well as the Streamlit dashboard — sample
+shortest-path lengths between random node pairs in the largest connected
+component using Breadth-First Search (BFS).
+
+In the curated mutual-graph snapshot (`seed = 42`, **10,000 sampled node
+pairs** within the largest mutual component of 1,198,274 nodes), the average
+shortest-path length is **5.67 hops**, supporting the six degrees of separation
+hypothesis under mutual-friendship edges. Because shortest-path length is
+estimated via sampling rather than all-pairs computation, this value is an
+estimate rather than an exact graph statistic or diameter.
 
 ## Results snapshot
 
@@ -20,7 +41,7 @@ the run settings are in [`analysis_settings_mutual.json`](docs/results/analysis_
 | Reciprocal ties | 8,320,600 edges | Mutual graph |
 | Largest mutual component | 1,198,274 nodes; 8,312,834 edges | 73.4% of loaded nodes |
 | Average degree | 13.87 | Largest mutual component |
-| Mean shortest-path length | 5.67 | 10,000 sampled node pairs |
+| Mean shortest-path length (avg. degrees of separation) | 5.67 | 10,000 sampled node pairs |
 | Average clustering coefficient | 0.1050 | 10,000 sampled nodes |
 | Louvain modularity | 0.7855 across 37 communities | BFS sample of 50,000 nodes |
 
